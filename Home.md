@@ -18,6 +18,8 @@
    * Automated native package building with proper dependencies checking and linking without the need of virtual machines.
    * Easy horizontal scaling and installation on multiple systems.
 
+Check [here](https://github.com/ellak-monades-aristeias/CMake-Docker/wiki/Objectives) the objectives of the project in more detail.
+
 ### Usability
 
 This project is expected to have great usability in the field of software development. It should significantly influence the community of software maintainers (Package Maintainers) and the software development community (Software Developers). Specifically small development teams will be able to provide packages for all distributions and operating systems easily and to test their software without having to maintain many virtual systems.
