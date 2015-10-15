@@ -6,8 +6,16 @@ The results of the questionnaire are available [here](https://github.com/ellak-m
 
 ### CPack Docker Integration Objectives
 
-**Under development**
+1. Easy deployment of project
+2. Integrate uploading of project to dockerhub
+3. Include docker image and dockerfile
+4. Separate production and development image and dockerfiles
 
 ### CMake Docker Integration Objectives
 
-**Under development**
+1. Automatically build the project
+2. Cross-compile for different platforms
+3. Manage dependencies
+4. Parallel building
+5. Workflow integration
+6. QEMU
