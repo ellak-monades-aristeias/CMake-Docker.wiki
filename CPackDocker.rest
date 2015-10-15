@@ -1,0 +1,307 @@
+CPackDocker
+-----------
+
+The builtin (binary) CPack Docker generator (Unix only)
+
+Variables specific to CPack Docker generator
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+CPackDocker may be used to create Docker containers using CPack.
+CPackDocker is a CPack generator thus it uses the CPACK_XXX variables
+used by CPack : http://www.cmake.org/Wiki/CMake:CPackConfiguration.
+
+CPackDocker has specific features which are controlled by the specific
+:code:`CPACK_DOCKER_XXX` variables.
+
+:code:`CPACK_DOCKER_<COMPONENT>_XXXX` variables may be used in order to have
+**component** specific values.  Note however that <COMPONENT> refers to the
+**grouping name** written in upper case. It may be either a component name or
+a component GROUP name.
+
+.. topic:: CPACK_DOCKER_CONTAINER_NAME
+           CPACK_DOCKER_CONTAINER_COMPONENT_<COMPONENT>_NAME
+
+ The Docker container name
+
+ * Mandatory : YES
+ * Default   : `CPACK_PACKAGE_NAME`
+
+
+.. topic:: CPACK_DOCKER_MAINTAINER
+
+ The Docker container maintainer
+
+ * Mandatory : NO
+ * Default   : :code:`CPACK_PACKAGE_CONTACT`
+
+
+.. topic:: CPACK_DOCKER_CONTAINER_VERSION
+
+ The Docker container version
+
+ * Mandatory : NO
+ * Default   : `CPACK_PACKAGE_VERSION`
+
+
+.. topic:: CPACK_DOCKER_CONTAINER_DESCRIPTION
+              CPACK_COMPONENT_<COMPONENT>_DESCRIPTION
+
+ The Docker container description
+
+ * Mandatory : NO
+ * Default   :
+
+   - `CPACK_DOCKER_CONTAINER_DESCRIPTION` if set or
+   - `CPACK_PACKAGE_DESCRIPTION_SUMMARY`
+
+
+.. topic:: CPACK_DOCKER_FROM
+
+ The Docker base image for subsequent instructions.
+
+ * Mandatory : YES
+ * Default   : 'ubuntu'
+
+ Example::
+
+   set(CPACK_DOCKER_FROM "ubuntu:14.04")
+
+
+.. topic:: CPACK_DOCKER_PACKAGE_MANAGER
+
+ Sets the Docker package manager for the base image.
+
+ * Mandatory : NO
+ * Default   : 
+
+   - `CPACK_DOCKER_PACKAGE_MANAGER` if set or
+   - Output of common package manager queries in the base image
+
+ Example::
+
+   set(CPACK_DOCKER_PACKAGE_MANAGER "yum")
+
+
+.. topic:: CPACK_DOCKER_PACKAGE_MANAGER_INSTALL
+
+ Sets the Docker package manager install command for the base image.
+
+ * Mandatory : NO
+ * Default   : 
+
+   - `CPACK_DOCKER_PACKAGE_MANAGER_INSTALL` if set or
+   - Automatic assignment based on the well-known package managers
+
+ Example::
+
+   set(CPACK_DOCKER_PACKAGE_MANAGER_UPDATE "${CPACK_DOCKER_PACKAGE_MANAGER} update -y && ${CPACK_DOCKER_PACKAGE_MANAGER} install -y")
+
+
+.. topic:: CPACK_DOCKER_PACKAGE_DEPENDS
+              CPACK_DOCKER_<COMPONENT>_PACKAGE_DEPENDS
+
+ List of package dependencies to be installed using the 
+ :code:`CPACK_DOCKER_PACKAGE_MANAGER` in the docker base image.
+
+ * Mandatory : NO
+ * Default   :
+
+ Example::
+
+   set(CPACK_DOCKER_PACKAGE_DEPENDS libc6 cmake=2.8.* build-utils)
+
+
+.. topic:: CPACK_DOCKER_RUN_PREDEPENDS
+
+ Adds a custom Docker RUN directive to the Dockerfile before the
+ installation of the package dependencies.
+
+ * Mandatory : NO
+ * Default   :
+
+ Example::
+
+   set(CPACK_DOCKER_RUN_PREDEPENDS "add-apt-repository -y ppa:example/example")
+
+
+.. topic:: CPACK_DOCKER_RUN_POSTDEPENDS
+
+ Adds a custom Docker RUN directive to the Dockerfile after the
+ installation of the package dependencies.
+
+ * Mandatory : NO
+ * Default   :
+
+ Example::
+
+   set(CPACK_DOCKER_RUN_POSTDEPENDS "pip install --upgrade pip")
+   set(CPACK_DOCKER_RUN_POSTDEPENDS "mkdir -p source;cd source")
+
+
+.. topic:: CPACK_DOCKER_ADD
+
+ Adds a custom Docker ADD directive to the Dockerfile.
+
+ * Mandatory : NO
+ * Default   :
+
+ Example::
+
+   set(CPACK_DOCKER_ADD "example.tar.gz /example.tar.gz")
+
+
+.. topic:: CPACK_DOCKER_COPY
+
+ Adds a custom Docker COPY directive to the Dockerfile.
+
+ * Mandatory : NO
+ * Default   :
+
+ Example::
+
+   set(CPACK_DOCKER_COPY "example.tar.gz /example.tar.gz")
+
+
+.. topic:: CPACK_DOCKER_CMD
+
+ Adds the CMD command on the Dockerfile
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_CMD "/bin/bash --help")
+
+
+.. topic:: CPACK_DOCKER_LABEL
+
+ Adds custom labels on the Dockerfile
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_LABEL author="me test")
+
+
+.. topic:: CPACK_DOCKER_EXPOSE
+
+ Exposes tcp/udp ports on the host
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_EXPOSE 80 8080)
+
+
+.. topic:: CPACK_DOCKER_ENV
+
+ Updates the environment variables of the Docker image
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_ENV "PATH /usr/local/bin:$PATH")
+
+
+.. topic:: CPACK_DOCKER_ENTRYPOINT
+
+ Sets the image's main command
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_ENTRYPOINT "/entrypoint.sh")
+
+
+.. topic:: CPACK_DOCKER_VOLUME
+
+ Creates a mount point for the image
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_VOLUME "/volume")
+
+
+.. topic:: CPACK_DOCKER_USER
+
+ Sets the USER of the running Docker image
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_USER "root")
+
+
+.. topic:: CPACK_DOCKER_WORKDIR
+
+ Sets the working directory for any commands that follow in the Dockerfile
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_WORKDIR "/root/")
+
+
+.. topic:: CPACK_DOCKER_ONBUILD
+
+ Adds a trigger instruction to be executed when the image is used as a base
+ for another build
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_ONBUILD "RUN /bin/bash")
+
+
+.. topic:: CPACK_DOCKER_CONTAINER_HOMEPAGE
+
+ Adds a label with the container homepage
+
+ * Mandatory : NO
+ * Default   : 
+
+ Example::
+
+   set(CPACK_DOCKER_CONTAINER_HOMEPAGE "http://www.example.com/")
+
+
+.. topic:: CPACK_DOCKER_BUILD_CONTAINER
+
+ Automatically builds the docker images of the components
+
+ * Mandatory : NO
+ * Default   : NO
+
+ Example::
+
+   set(CPACK_DOCKER_BUILD_CONTAINER TRUE)
+
+
+.. topic:: CPACK_DOCKER_DELETE_CONTAINER
+
+ Automatically deletes the docker images of the components after building them
+
+ * Mandatory : NO
+ * Default   : NO
+
+ Example::
+
+   set(CPACK_DOCKER_DELETE_CONTAINER TRUE)
